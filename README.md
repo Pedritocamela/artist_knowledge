@@ -25,7 +25,7 @@ git clone <url-del-repo> artist-knowledge
 
 Abre el panel de XAMPP y pulsa **Start** en Apache y MySQL.
 
-### 4. Ejecutar el seed ⚡
+### 4. Ejecutar el seed 
 
 Este es el paso más importante. El seed crea la base de datos, las tablas y las llena con datos reales de TheAudioDB (imágenes, géneros, biografías, álbumes) y asigna las URLs de audio desde Cloudinary.
 
@@ -136,18 +136,6 @@ El audio se carga desde Cloudinary. Al hacer click en una tarjeta de artista:
 3. Un `ScriptProcessor` genera el audio sample a sample, lo que permite scratch en tiempo real
 4. Una vez cargado, se cachea en memoria para no volver a descargarlo
 
-### Controles del widget (abajo a la derecha)
-
-| Acción | Cómo |
-|---|---|
-| Play / Pausa | Botón ▶ o tecla `Espacio` |
-| Siguiente / Anterior | Botones ⏭ ⏮ |
-| Avanzar / Retroceder 5s | Botones ⏩ ⏪ |
-| Seek | Click en la barra de progreso |
-| Volumen | Slider en la parte inferior |
-| Scratch | Arrastrar el disco con el mouse o dedo |
-
----
 
 ## API Endpoints
 
