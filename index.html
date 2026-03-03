@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Artist Knowledge - Descubre la Música</title>
+    <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=synonym@400,500&f[]=amulya@700&display=swap">
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="header__inner">
+            <a href="#" class="header__logo">
+                <span class="header__logo-top">ARTIST</span>
+                <span class="header__logo-bottom">KNOWLEDGE</span>
+            </a>
+            <div class="header__search">
+                <input type="text" id="search-input" class="header__input" placeholder="Buscar artista, género..." autocomplete="off">
+                <button id="search-btn" class="header__btn">BUSCAR</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="hero__inner">
+            <div class="hero__text">
+                <h1 class="hero__title">
+                    DESCUBRE<br>
+                    <span class="hero__title--accent">LA MÚSICA</span>
+                </h1>
+                <p class="hero__subtitle">
+                    Explora artistas de todos los géneros y épocas.
+                    Información, discografía y más.
+                </p>
+            </div>
+        </div>
+        <span class="hero__tag hero__tag--1">ROCK</span>
+        <span class="hero__tag hero__tag--2">HIP HOP</span>
+        <span class="hero__tag hero__tag--3">ELECTRO</span>
+        <span class="hero__tag hero__tag--4">POP</span>
+    </section>
+
+    <!-- Main -->
+    <main class="main">
+        <div class="filters">
+            <h2 class="filters__title">ARTISTAS DESTACADOS</h2>
+            <div class="filters__bar">
+                <button class="filters__btn filters__btn--active" data-genre="todos">TODOS</button>
+                <button class="filters__btn" data-genre="electronic">ELECTRÓNICA</button>
+                <button class="filters__btn" data-genre="rock">ROCK</button>
+                <button class="filters__btn" data-genre="hip-hop">HIP HOP</button>
+                <button class="filters__btn" data-genre="pop">POP</button>
+                <button class="filters__btn" data-genre="reggaeton">REGGAETON</button>
+            </div>
+        </div>
+
+        <div class="artists" id="artists-container">
+            <div class="artists__grid" id="artists-grid"></div>
+        </div>
+
+        <div class="loader" id="loader">
+            <div class="loader__spinner"></div>
+            <p class="loader__text">Cargando artistas...</p>
+        </div>
+
+        <div class="empty" id="empty-state" style="display:none;">
+            <p class="empty__icon">?</p>
+            <p class="empty__text">No se encontraron artistas</p>
+            <button class="empty__btn" id="reset-btn">VER TODOS</button>
+        </div>
+    </main>
+
+    <!-- Modal detalle -->
+    <div class="modal" id="modal">
+        <div class="modal__overlay" id="modal-overlay"></div>
+        <div class="modal__content">
+            <button class="modal__close" id="modal-close">&times;</button>
+            <div class="modal__body" id="modal-body"></div>
+        </div>
+    </div>
+
+    <!-- Vinyl Player Widget -->
+    <div class="vinyl-player" id="vinyl-player">
+        <button class="vinyl-player__close" id="vp-close" title="Cerrar">&times;</button>
+        <div class="vinyl-player__turntable-wrap">
+            <div class="vinyl-player__tonearm" id="vp-tonearm"></div>
+            <div class="vinyl-player__turntable" id="vp-turntable">
+                <div class="vinyl-player__label" id="vp-label">SIN<br>PISTA</div>
+            </div>
+        </div>
+
+        <div class="vinyl-player__info">
+            <div class="vinyl-player__title" id="vp-title">Selecciona un artista</div>
+            <div class="vinyl-player__artist" id="vp-artist">Click en una tarjeta para reproducir</div>
+        </div>
+
+        <div class="vinyl-player__progress-wrap">
+            <div class="vinyl-player__progress" id="vp-progress">
+                <div class="vinyl-player__progress-fill" id="vp-progress-fill"></div>
+            </div>
+            <div class="vinyl-player__times">
+                <span id="vp-current">0:00</span>
+                <span id="vp-total">0:00</span>
+            </div>
+        </div>
+
+        <div class="vinyl-player__controls">
+            <button class="vinyl-player__btn" id="vp-rewind" title="-5s">
+                <svg viewBox="0 0 20 20"><polygon points="10,4 2,10 10,16"/><polygon points="18,4 10,10 18,16"/></svg>
+            </button>
+            <button class="vinyl-player__btn vinyl-player__btn--play" id="vp-play" title="Play/Pause">
+                <svg viewBox="0 0 20 20" id="vp-play-icon"><polygon points="5,3 17,10 5,17"/></svg>
+            </button>
+            <button class="vinyl-player__btn" id="vp-forward" title="+5s">
+                <svg viewBox="0 0 20 20"><polygon points="2,4 10,10 2,16"/><polygon points="10,4 18,10 10,16"/></svg>
+            </button>
+        </div>
+
+        <div class="vinyl-player__volume">
+            <svg viewBox="0 0 20 20"><polygon points="2,7 6,7 11,3 11,17 6,13 2,13"/><path d="M13,7 Q16,10 13,13" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+            <input type="range" class="vinyl-player__volume-slider" id="vp-volume" min="0" max="1" step="0.01" value="0.8">
+        </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+# Archivos de audio (copyright - cada usuario proporciona los suyos)
+audio/**/*.mp3
+audio/**/*.wav
+audio/**/*.ogg
+audio/**/*.flac
+
+# Mantener estructura de carpetas
+!audio/**/.gitkeep
+
+# IDE y sistema
+.vscode/
+.idea/
+*.swp
+*.swo
+Thumbs.db
+.DS_Store
+
+# Claude
+.claude/
